@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaurav Shantaram Sapte — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --heading: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --tag-bg: #1e293b;
+      --tag-border: #334155;
+      --tag-text: #f1f5f9;
+      --btn-bg: #1e293b;
+      --btn-text: #f8fafc;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #334155;
+      --heading: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --tag-bg: #f1f5f9;
+      --tag-border: #cbd5e1;
+      --tag-text: #0f172a;
+      --btn-bg: #e2e8f0;
+      --btn-text: #0f172a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 36px 20px 60px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .theme-btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--tag-border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .theme-btn:hover { opacity: 0.85; }
+
+    header {
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .intro {
+      color: var(--text);
+      max-width: 700px;
+      font-size: 1rem;
+    }
+
+    section { margin-bottom: 40px; }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--heading);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card p { font-size: 0.94rem; color: var(--text); }
+
+    .skill-group { margin-bottom: 20px; }
+
+    .skill-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--tag-text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .contact-list { list-style: none; }
+    .contact-list li { margin-bottom: 10px; font-size: 0.96rem; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span class="brand">BSc IT Student Portfolio</span>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle light or dark mode">
+        Switch to Light Mode
+      </button>
+    </div>
+
+    <header>
+      <h1>Gaurav Shantaram Sapte</h1>
+      <p class="role">Aspiring Full Stack Developer</p>
+      <p class="intro">
+        Final-year BSc IT student building foundational skills in software development, web technologies, and AI-assisted prototyping. Currently seeking software and IT internship opportunities to gain hands-on frontend and backend experience.
+      </p>
+    </header>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Gas Guard</h3>
+          <p>Hardware-based safety system built with Arduino and IoT components, featuring an active buzzer in the living room for real-time alerts. <em>(Arduino code repository currently pending.)</em></p>
+        </div>
+
+        <div class="card">
+          <h3>Form Bandhu</h3>
+          <p>Multilingual web application prototype (English, Hindi, Marathi) with face scanning and simplified question explanations to assist users with government forms. Presented at 21st Aavishkar (Zonal Round).</p>
+        </div>
+
+        <div class="card">
+          <h3>Peter AI Chatbot</h3>
+          <p>Interactive student event management chatbot built on Jotform with a structured knowledge base for event schedules, venues, eligibility, fees, and registration details.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills &amp; Tools</h2>
+
+      <div class="skill-group">
+        <p class="skill-label">Programming &amp; Web Basics</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">C++</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-label">Development Tools &amp; OS</p>
+        <div class="tags">
+          <span class="tag">Visual Studio Code</span>
+          <span class="tag">Linux</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-label">Design &amp; AI Tools</p>
+        <div class="tags">
+          <span class="tag">Canva</span>
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Gemini</span>
+          <span class="tag">Claude</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications &amp; Experience</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Honeywell Future Skills Edge — AI</h3>
+          <p class="meta">Honeywell Technologies &amp; BharatCares · Nov–Dec 2026</p>
+          <p>Completed an 80-hour program on Artificial Intelligence.</p>
+        </div>
+
+        <div class="card">
+          <h3>TCS iON Career Edge – Generative AI Essentials</h3>
+          <p class="meta">Tata Consultancy Services · Oct–Nov 2026</p>
+          <p>Foundations of AI/ML, Generative AI, prompt engineering, ethical AI, and real-world applications.</p>
+        </div>
+
+        <div class="card">
+          <h3>TCS iON Career Edge – Young Professional</h3>
+          <p class="meta">Tata Consultancy Services · Oct 2026</p>
+          <p>Workplace communication, resume writing, interview skills, IT foundational skills, and AI overview.</p>
+        </div>
+
+        <div class="card">
+          <h3>21st Aavishkar Research Convention</h3>
+          <p class="meta">University of Mumbai · Dec 2, 2026</p>
+          <p>Zonal Round participant presenting the research project <em>FormBandhu</em> (Engineering &amp; Technology).</p>
+        </div>
+
+        <div class="card">
+          <h3>PowerBI Workshop</h3>
+          <p class="meta">Milestone Institute of Technology, Thane · Mar 2, 2026</p>
+          <p>Completed a 6-hour hands-on workshop on Power BI.</p>
+        </div>
+
+        <div class="card">
+          <h3>IDEATHON 2026</h3>
+          <p class="meta">NES Ratnam College &amp; ARCOMM Tech Solutions · Jan 31, 2026</p>
+          <p>Participated in an innovation event focused on Embedded Systems, IoT, and AI.</p>
+        </div>
+
+        <div class="card">
+          <h3>NES Ratnam Startup Fest</h3>
+          <p class="meta">Ratnam E-Cell · Jan 24, 2026</p>
+          <p>Participated in the Business Idea Lab track.</p>
+        </div>
+
+        <div class="card">
+          <h3>Entrepreneurship Competition Finalist</h3>
+          <p class="meta">Building India Inc. &amp; OmniActive · 2026</p>
+          <p>Certificate of Merit as a finalist for creativity and participation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li><strong>Email:</strong> <a href="mailto:saptegaurav928@gmail.com"><saptegaurav928@gmail.com></a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"><https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android></a></li>
+        <li><strong>GitHub:</strong> <a href="https://gauravsapte.github.io/gauravsapte/" target="_blank" rel="noopener noreferrer"><https://gauravsapte.github.io/gauravsapte/></a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 Gaurav Shantaram Sapte</p>
+    </footer>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+
+    toggleBtn.addEventListener("click", () => {
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      toggleBtn.textContent = isDark ? "Switch to Dark Mode" : "Switch to Light Mode";
+    });
+  </script>
+</body>
+</html>
