@@ -19,7 +19,6 @@
       --glow-x: 50%;
       --glow-y: 18%;
     }
-
     [data-theme="light"] {
       --bg: #f3f5f9;
       --panel: #ffffff;
@@ -32,10 +31,8 @@
       --sky: #0284c7;
       --violet: #6d28d9;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
@@ -47,304 +44,79 @@
       padding: 24px 18px 72px;
       transition: background 0.3s ease, color 0.25s ease;
     }
-
     .wrap { max-width: 980px; margin: 0 auto; }
-
     .nav {
-      position: sticky;
-      top: 12px;
-      z-index: 20;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(16, 22, 36, 0.78);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 12px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 10px 16px; border-radius: 999px;
+      background: rgba(16, 22, 36, 0.78); border: 1px solid var(--line); backdrop-filter: blur(14px);
       margin-bottom: 28px;
     }
-
     [data-theme="light"] .nav { background: rgba(255, 255, 255, 0.82); }
-
     .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; }
     .nav-links a:hover { color: var(--ink); background: var(--panel-2); }
-
-    .toggle {
-      background: var(--ink);
-      color: var(--bg);
-      border: none;
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.45fr 0.85fr;
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-
+    .toggle { background: var(--ink); color: var(--bg); border: none; padding: 8px 15px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .hero { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 20px; margin-bottom: 28px; }
     @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
-
-    .hero-main, .hero-side, .band, .frame, .cta-box, .door-stage {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-    }
-
+    .hero-main, .hero-side, .band, .frame, .cta-box, .doors-hall { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; }
     .hero-main { padding: 38px 34px; }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      line-height: 1.06;
-      letter-spacing: -0.035em;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .role {
-      font-size: 1.15rem;
-      color: var(--sky);
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .hero-side {
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: linear-gradient(160deg, var(--panel-2), var(--panel));
-    }
-
-    .stat-num {
-      font-size: 2.6rem;
-      font-weight: 800;
-      line-height: 1;
-      color: var(--ink);
-      letter-spacing: -0.04em;
-    }
+    .eyebrow { display: inline-block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.06; letter-spacing: -0.035em; color: var(--ink); margin-bottom: 10px; }
+    .role { font-size: 1.15rem; color: var(--sky); font-weight: 600; margin-bottom: 16px; }
+    .hero-side { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, var(--panel-2), var(--panel)); }
+    .stat-num { font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--ink); letter-spacing: -0.04em; }
     .stat-label { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
-
-    .band {
-      padding: 24px 28px;
-      margin-bottom: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .year-mark {
-      font-size: clamp(2rem, 5vw, 3.1rem);
-      font-weight: 900;
-      letter-spacing: -0.05em;
-      background: linear-gradient(90deg, var(--ink), var(--violet));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
+    .band { padding: 24px 28px; margin-bottom: 44px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .year-mark { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 900; letter-spacing: -0.05em; background: linear-gradient(90deg, var(--ink), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     section { margin-bottom: 52px; }
-
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .sec-head h2 {
-      font-size: 1.45rem;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-    }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .sec-head h2 { font-size: 1.45rem; color: var(--ink); letter-spacing: -0.02em; }
     .sec-head span { color: var(--muted); font-size: 0.88rem; }
-
-    /* Interactive Project Doors Section */
-    .door-stage { padding: 24px; margin-bottom: 20px; }
-
-    .doors {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      perspective: 1100px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 740px) { .doors { grid-template-columns: 1fr; } }
-
-    .door {
-      position: relative;
-      text-align: left;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px 20px;
-      background: linear-gradient(160deg, var(--panel-2), var(--panel));
-      color: var(--ink);
-      cursor: pointer;
-      transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.25s ease;
-    }
-
-    .door::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      border-top: 3px solid var(--door-color, var(--sky));
-      pointer-events: none;
-    }
-
-    .door:hover, .door.active {
-      transform: rotateY(-10deg) translateY(-4px);
-      border-color: var(--door-color, var(--sky));
-    }
-
-    .door-tag {
-      display: block;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .door-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
-    .door-hint { font-size: 0.84rem; font-weight: 600; color: var(--door-color, var(--sky)); }
-
-    .door-panel {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px 22px;
-    }
-    .door-panel h3 { color: var(--ink); font-size: 1.12rem; margin-bottom: 6px; }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 18px;
-    }
-
-    .frame {
-      overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
+    .doors-hall { padding: 30px 26px; }
+    .doors-caption { text-align: center; font-size: clamp(1.25rem, 2.8vw, 1.75rem); font-weight: 800; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 24px; }
+    .doors-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+    @media (max-width: 740px) { .doors-row { grid-template-columns: 1fr; } }
+    .arch-slot { position: relative; height: 310px; border-radius: 150px 150px 16px 16px; background: #05070c; border: 1px solid var(--line); overflow: hidden; perspective: 1200px; }
+    .arch-interior { position: absolute; inset: 0; padding: 28px 20px 22px; display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.22), transparent 68%); color: var(--ink); }
+    .arch-interior small { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--lime); font-weight: 700; margin-bottom: 6px; }
+    .arch-interior h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .arch-interior p { font-size: 0.84rem; color: var(--body); }
+    .door-leaf { position: relative; width: 100%; height: 100%; border: none; border-radius: 150px 150px 16px 16px; background: linear-gradient(180deg, var(--leaf-top), var(--leaf-bottom)); color: #fff; cursor: pointer; transform-origin: left center; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 18px 34px; text-align: center; }
+    .door-leaf::before { content: ""; position: absolute; inset: 14px 14px 22px; border-radius: 136px 136px 10px 10px; border: 1.5px solid rgba(255, 255, 255, 0.24); pointer-events: none; }
+    .door-handle { position: absolute; right: 22px; top: 56%; width: 8px; height: 36px; border-radius: 999px; background: rgba(255, 255, 255, 0.88); }
+    .leaf-num { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; margin-bottom: 6px; }
+    .leaf-name { font-size: 1.2rem; font-weight: 800; }
+    .leaf-cta { margin-top: 10px; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.28); }
+    .arch-slot.open .door-leaf { transform: rotateY(-108deg); }
+    .door-tray { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; }
+    .reset-doors { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; }
+    .frame { overflow: hidden; transition: transform 0.25s ease, border-color 0.25s ease; }
     .frame:hover { transform: translateY(-6px); border-color: var(--sky); }
-
-    .frame-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--line);
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
+    .frame-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--panel-2); border-bottom: 1px solid var(--line); font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .dots { display: flex; gap: 6px; }
     .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; background: var(--line); }
-
     .frame-body { padding: 22px; }
     .frame-body h3 { color: var(--ink); font-size: 1.15rem; margin-bottom: 8px; }
-
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
+    .chip { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 500; }
     .skills-stack { display: grid; gap: 12px; }
-    .skill-row {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px 22px;
-    }
-    .skill-row small {
-      display: block;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 14px;
-    }
-    .cert {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
+    .skill-row { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+    .skill-row small { display: block; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 14px; }
+    .cert { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; transition: transform 0.2s ease, border-color 0.2s ease; }
     .cert:hover { transform: translateY(-4px); border-color: var(--violet); }
     .cert h3 { color: var(--ink); font-size: 1.02rem; margin-bottom: 5px; }
     .meta { color: var(--sky); font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; }
-
-    .cta-box {
-      padding: 34px 32px;
-      background: linear-gradient(135deg, var(--panel-2), var(--panel));
-    }
-    .cta-box h2 {
-      font-size: clamp(1.6rem, 3.6vw, 2.3rem);
-      color: var(--ink);
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
-    }
+    .cta-box { padding: 34px 32px; background: linear-gradient(135deg, var(--panel-2), var(--panel)); }
+    .cta-box h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); color: var(--ink); letter-spacing: -0.03em; margin-bottom: 14px; }
     .contact-list { list-style: none; }
-    .contact-list li {
-      padding: 10px 0;
-      border-top: 1px solid var(--line);
-      font-size: 0.96rem;
-    }
+    .contact-list li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.96rem; }
     .contact-list li:first-child { border-top: none; }
-
     a { color: var(--sky); text-decoration: none; }
     a:hover { text-decoration: underline; }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 40px;
-    }
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 40px; }
   </style>
 </head>
 <body>
@@ -365,173 +137,73 @@
         <span class="eyebrow">Hi, I'm</span>
         <h1>Gaurav Shantaram Sapte</h1>
         <p class="role">Aspiring Full Stack Developer</p>
-        <p>
-          Final-year BSc IT student building practical software, web prototypes, and AI-assisted tools. Looking for software and IT internships to sharpen frontend and backend engineering.
-        </p>
+        <p>Final-year BSc IT student building practical software, web prototypes, and AI-assisted tools. Looking for software and IT internships to sharpen frontend and backend engineering.</p>
       </div>
       <aside class="hero-side">
-        <div>
-          <div class="stat-num">03</div>
-          <div class="stat-label">Core projects built &amp; pitched</div>
-        </div>
-        <div>
-          <div class="stat-num">08</div>
-          <div class="stat-label">Verified certificates &amp; events</div>
-        </div>
+        <div><div class="stat-num">03</div><div class="stat-label">Core projects built &amp; pitched</div></div>
+        <div><div class="stat-num">08</div><div class="stat-label">Verified certificates &amp; events</div></div>
       </aside>
     </header>
 
     <div class="band">
       <div class="year-mark">2026</div>
-      <p style="max-width: 620px;">
-        Zonal Round presenter at 21st Aavishkar (University of Mumbai) for <strong>FormBandhu</strong>, IDEATHON 2026 participant, and Building India Inc. / OmniActive entrepreneurship finalist.
-      </p>
+      <p style="max-width: 620px;">Zonal Round presenter at 21st Aavishkar (University of Mumbai) for <strong>FormBandhu</strong>, IDEATHON 2026 participant, and Building India Inc. / OmniActive entrepreneurship finalist.</p>
     </div>
 
     <section id="doors">
-      <div class="sec-head">
-        <h2>Project Doors</h2>
-        <span>Click to Open</span>
-      </div>
-      <div class="door-stage">
-        <div class="doors" role="tablist" aria-label="Interactive project doors">
-          <button class="door active" type="button" style="--door-color:#38bdf8" data-project="gas">
-            <span class="door-tag">Door 01 · Hardware / IoT</span>
-            <div class="door-title">Gas Guard</div>
-            <div class="door-hint">Open door ↗</div>
-          </button>
-          <button class="door" type="button" style="--door-color:#a78bfa" data-project="form">
-            <span class="door-tag">Door 02 · Web Prototype</span>
-            <div class="door-title">Form Bandhu</div>
-            <div class="door-hint">Open door ↗</div>
-          </button>
-          <button class="door" type="button" style="--door-color:#a3e635" data-project="peter">
-            <span class="door-tag">Door 03 · Conversational AI</span>
-            <div class="door-title">Peter AI Chatbot</div>
-            <div class="door-hint">Open door ↗</div>
-          </button>
+      <div class="sec-head"><h2>Project Showcase</h2><span>Interactive Doors</span></div>
+      <div class="doors-hall">
+        <p class="doors-caption">Magic happens behind the doors</p>
+        <div class="doors-row">
+          <div class="arch-slot">
+            <div class="arch-interior"><small>IoT &amp; Safety</small><h3>Gas Guard</h3><p>Arduino + IoT gas safety system with a living-room buzzer alert. <em>(Code repo pending.)</em></p></div>
+            <button class="door-leaf" type="button" style="--leaf-top:#4ade80;--leaf-bottom:#15803d"><span class="door-handle"></span><span class="leaf-num">Door 01</span><span class="leaf-name">Gas Guard</span><span class="leaf-cta">Swing Open</span></button>
+          </div>
+          <div class="arch-slot">
+            <div class="arch-interior"><small>21st Aavishkar</small><h3>Form Bandhu</h3><p>English, Hindi &amp; Marathi web prototype with face scanning and guided form explanations.</p></div>
+            <button class="door-leaf" type="button" style="--leaf-top:#c084fc;--leaf-bottom:#6d28d9"><span class="door-handle"></span><span class="leaf-num">Door 02</span><span class="leaf-name">Form Bandhu</span><span class="leaf-cta">Swing Open</span></button>
+          </div>
+          <div class="arch-slot">
+            <div class="arch-interior"><small>Conversational AI</small><h3>Peter AI Chatbot</h3><p>Jotform event assistant covering schedules, venues, eligibility, fees, and registration.</p></div>
+            <button class="door-leaf" type="button" style="--leaf-top:#38bdf8;--leaf-bottom:#0369a1"><span class="door-handle"></span><span class="leaf-num">Door 03</span><span class="leaf-name">Peter AI</span><span class="leaf-cta">Swing Open</span></button>
+          </div>
         </div>
-        <div class="door-panel" aria-live="polite">
-          <h3 id="doorTitle">Gas Guard</h3>
-          <p id="doorDesc">Hardware-based safety system built with Arduino and IoT components, featuring an active buzzer in the living room for real-time alerts. <em>(Arduino code repository currently pending.)</em></p>
+        <div class="door-tray">
+          <p id="doorStatus">Click any arch door to swing it open and inspect the project behind it.</p>
+          <button id="resetDoors" class="reset-doors" type="button">Close All Doors</button>
         </div>
       </div>
     </section>
 
     <section id="projects">
-      <div class="sec-head">
-        <h2>App &amp; Project Frames</h2>
-        <span>03 Builds</span>
-      </div>
+      <div class="sec-head"><h2>App &amp; Project Frames</h2><span>03 Builds</span></div>
       <div class="projects-grid">
-        <article class="frame">
-          <div class="frame-bar"><span>GAS GUARD</span><span class="dots"><i></i><i></i><i></i></span></div>
-          <div class="frame-body">
-            <h3>Hardware &amp; IoT Safety</h3>
-            <p>Arduino-based safety system with an active living-room buzzer for real-time alerts. <em>(Arduino code repository currently pending.)</em></p>
-          </div>
-        </article>
-
-        <article class="frame">
-          <div class="frame-bar"><span>FORM BANDHU</span><span class="dots"><i></i><i></i><i></i></span></div>
-          <div class="frame-body">
-            <h3>Multilingual Web Prototype</h3>
-            <p>English, Hindi, and Marathi web prototype featuring face scanning and simplified question explanations for government forms.</p>
-          </div>
-        </article>
-
-        <article class="frame">
-          <div class="frame-bar"><span>PETER AI CHATBOT</span><span class="dots"><i></i><i></i><i></i></span></div>
-          <div class="frame-body">
-            <h3>Event Assistant</h3>
-            <p>Jotform-based student event chatbot with a structured knowledge base covering schedules, venues, eligibility, fees, and registration.</p>
-          </div>
-        </article>
+        <article class="frame"><div class="frame-bar"><span>GAS GUARD</span><span class="dots"><i></i><i></i><i></i></span></div><div class="frame-body"><h3>Hardware &amp; IoT Safety</h3><p>Arduino-based safety system with an active living-room buzzer for real-time alerts. <em>(Arduino code repository currently pending.)</em></p></div></article>
+        <article class="frame"><div class="frame-bar"><span>FORM BANDHU</span><span class="dots"><i></i><i></i><i></i></span></div><div class="frame-body"><h3>Multilingual Web Prototype</h3><p>English, Hindi, and Marathi web prototype featuring face scanning and simplified question explanations for government forms.</p></div></article>
+        <article class="frame"><div class="frame-bar"><span>PETER AI CHATBOT</span><span class="dots"><i></i><i></i><i></i></span></div><div class="frame-body"><h3>Event Assistant</h3><p>Jotform-based student event chatbot with a structured knowledge base covering schedules, venues, eligibility, fees, and registration.</p></div></article>
       </div>
     </section>
 
     <section id="skills">
-      <div class="sec-head">
-        <h2>Skills &amp; Tools</h2>
-        <span>Verified Stack</span>
-      </div>
+      <div class="sec-head"><h2>Skills &amp; Tools</h2><span>Verified Stack</span></div>
       <div class="skills-stack">
-        <div class="skill-row">
-          <small>Programming &amp; Web Basics</small>
-          <div class="chips">
-            <span class="chip">Python</span>
-            <span class="chip">Java</span>
-            <span class="chip">C++</span>
-            <span class="chip">HTML</span>
-            <span class="chip">CSS</span>
-          </div>
-        </div>
-        <div class="skill-row">
-          <small>Development Tools &amp; OS</small>
-          <div class="chips">
-            <span class="chip">Visual Studio Code</span>
-            <span class="chip">Linux</span>
-            <span class="chip">GitHub</span>
-          </div>
-        </div>
-        <div class="skill-row">
-          <small>Design &amp; AI Tools</small>
-          <div class="chips">
-            <span class="chip">Canva</span>
-            <span class="chip">ChatGPT</span>
-            <span class="chip">Gemini</span>
-            <span class="chip">Claude</span>
-          </div>
-        </div>
+        <div class="skill-row"><small>Programming &amp; Web Basics</small><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+        <div class="skill-row"><small>Development Tools &amp; OS</small><div class="chips"><span class="chip">Visual Studio Code</span><span class="chip">Linux</span><span class="chip">GitHub</span></div></div>
+        <div class="skill-row"><small>Design &amp; AI Tools</small><div class="chips"><span class="chip">Canva</span><span class="chip">ChatGPT</span><span class="chip">Gemini</span><span class="chip">Claude</span></div></div>
       </div>
     </section>
 
     <section id="certifications">
-      <div class="sec-head">
-        <h2>Certifications &amp; Experience</h2>
-        <span>08 Records</span>
-      </div>
+      <div class="sec-head"><h2>Certifications &amp; Experience</h2><span>08 Records</span></div>
       <div class="certs-grid">
-        <div class="cert">
-          <h3>Honeywell Future Skills Edge — AI</h3>
-          <p class="meta">Honeywell &amp; BharatCares · Nov–Dec 2026</p>
-          <p>80-hour program on Artificial Intelligence.</p>
-        </div>
-        <div class="cert">
-          <h3>TCS iON Career Edge – Generative AI Essentials</h3>
-          <p class="meta">TCS iON · Oct–Nov 2026</p>
-          <p>AI/ML foundations, Generative AI, prompt engineering, and ethical AI.</p>
-        </div>
-        <div class="cert">
-          <h3>TCS iON Career Edge – Young Professional</h3>
-          <p class="meta">TCS iON · Oct 2026</p>
-          <p>Communication, resume writing, interviews, IT basics, and AI overview.</p>
-        </div>
-        <div class="cert">
-          <h3>21st Aavishkar Research Convention</h3>
-          <p class="meta">University of Mumbai · Dec 2, 2026</p>
-          <p>Zonal Round presenter for <em>FormBandhu</em> (Engineering &amp; Technology).</p>
-        </div>
-        <div class="cert">
-          <h3>PowerBI Workshop</h3>
-          <p class="meta">Milestone Institute of Technology, Thane · Mar 2, 2026</p>
-          <p>6-hour hands-on workshop on Power BI.</p>
-        </div>
-        <div class="cert">
-          <h3>IDEATHON 2026</h3>
-          <p class="meta">NES Ratnam College &amp; ARCOMM · Jan 31, 2026</p>
-          <p>Embedded Systems, IoT, and AI innovation event.</p>
-        </div>
-        <div class="cert">
-          <h3>NES Ratnam Startup Fest</h3>
-          <p class="meta">Ratnam E-Cell · Jan 24, 2026</p>
-          <p>Business Idea Lab participant.</p>
-        </div>
-        <div class="cert">
-          <h3>Entrepreneurship Competition Finalist</h3>
-          <p class="meta">Building India Inc. &amp; OmniActive · 2026</p>
-          <p>Certificate of Merit finalist.</p>
-        </div>
+        <div class="cert"><h3>Honeywell Future Skills Edge — AI</h3><p class="meta">Honeywell &amp; BharatCares · Nov–Dec 2026</p><p>80-hour program on Artificial Intelligence.</p></div>
+        <div class="cert"><h3>TCS iON Career Edge – Generative AI Essentials</h3><p class="meta">TCS iON · Oct–Nov 2026</p><p>AI/ML foundations, Generative AI, prompt engineering, and ethical AI.</p></div>
+        <div class="cert"><h3>TCS iON Career Edge – Young Professional</h3><p class="meta">TCS iON · Oct 2026</p><p>Communication, resume writing, interviews, IT basics, and AI overview.</p></div>
+        <div class="cert"><h3>21st Aavishkar Research Convention</h3><p class="meta">University of Mumbai · Dec 2, 2026</p><p>Zonal Round presenter for <em>FormBandhu</em> (Engineering &amp; Technology).</p></div>
+        <div class="cert"><h3>PowerBI Workshop</h3><p class="meta">Milestone Institute of Technology, Thane · Mar 2, 2026</p><p>6-hour hands-on workshop on Power BI.</p></div>
+        <div class="cert"><h3>IDEATHON 2026</h3><p class="meta">NES Ratnam College &amp; ARCOMM · Jan 31, 2026</p><p>Embedded Systems, IoT, and AI innovation event.</p></div>
+        <div class="cert"><h3>NES Ratnam Startup Fest</h3><p class="meta">Ratnam E-Cell · Jan 24, 2026</p><p>Business Idea Lab participant.</p></div>
+        <div class="cert"><h3>Entrepreneurship Competition Finalist</h3><p class="meta">Building India Inc. &amp; OmniActive · 2026</p><p>Certificate of Merit finalist.</p></div>
       </div>
     </section>
 
@@ -539,16 +211,14 @@
       <div class="cta-box">
         <h2>Got a role or project? Let's build it together.</h2>
         <ul class="contact-list">
-          <li><strong>Email:saptegaurav928@gmail.com</strong> <a href="mailto:"><saptegaurav928@gmail.com></a></li>
-          <li><strong>LinkedIn:https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android</strong> <a href="https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"><https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android></a></li>
-          <li><strong>GitHub:https://gauravsapte.github.io/gauravsapte/</strong> <a href="https://gauravsapte.github.io/gauravsapte/" target="_blank" rel="noopener noreferrer"><https://gauravsapte.github.io/gauravsapte/></a></li>
+          <li><strong>Email:saptegaurav928@gmail.com</strong> <a href="mailto:saptegaurav928@gmail.com"></a></li>
+          <li><strong>LinkedIn:https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android</strong> <a href="https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"></a></li>
+          <li><strong>GitHub:https://gauravsapte.github.io/gauravsapte/</strong> <a href="https://gauravsapte.github.io/gauravsapte/" target="_blank" rel="noopener noreferrer"></a></li>
         </ul>
       </div>
     </section>
 
-    <footer>
-      <p>© 2026 Gaurav Shantaram Sapte</p>
-    </footer>
+    <footer><p>© 2026 Gaurav Shantaram Sapte</p></footer>
   </div>
 
   <script>
@@ -559,39 +229,24 @@
       html.setAttribute("data-theme", dark ? "light" : "dark");
       btn.textContent = dark ? "Switch to Dark Mode" : "Switch to Light Mode";
     });
-
     document.addEventListener("pointermove", (e) => {
       html.style.setProperty("--glow-x", `${(e.clientX / window.innerWidth) * 100}%`);
       html.style.setProperty("--glow-y", `${(e.clientY / window.innerHeight) * 100}%`);
     });
-
-    const doorData = {
-      gas: {
-        title: "Gas Guard",
-        desc: "Hardware-based safety system built with Arduino and IoT components, featuring an active buzzer in the living room for real-time alerts. <em>(Arduino code repository currently pending.)</em>"
-      },
-      form: {
-        title: "Form Bandhu",
-        desc: "Multilingual web application prototype (English, Hindi, Marathi) with face scanning and simplified question explanations to assist users with government forms. Presented at 21st Aavishkar (Zonal Round)."
-      },
-      peter: {
-        title: "Peter AI Chatbot",
-        desc: "Interactive student event management chatbot built on Jotform with a structured knowledge base for event schedules, venues, eligibility, fees, and registration details."
-      }
-    };
-
-    const doors = document.querySelectorAll(".door");
-    const doorTitle = document.getElementById("doorTitle");
-    const doorDesc = document.getElementById("doorDesc");
-
-    doors.forEach((door) => {
-      door.addEventListener("click", () => {
-        doors.forEach((d) => d.classList.remove("active"));
-        door.classList.add("active");
-        const item = doorData[door.dataset.project];
-        doorTitle.textContent = item.title;
-        doorDesc.innerHTML = item.desc;
+    const slots = document.querySelectorAll(".arch-slot");
+    const statusText = document.getElementById("doorStatus");
+    const resetBtn = document.getElementById("resetDoors");
+    slots.forEach((slot) => {
+      const leaf = slot.querySelector(".door-leaf");
+      leaf.addEventListener("click", () => {
+        const opened = slot.classList.toggle("open");
+        const title = slot.querySelector(".leaf-name").textContent;
+        statusText.textContent = opened ? `${title} door is open — revealing project details inside.` : `${title} door closed.`;
       });
+    });
+    resetBtn.addEventListener("click", () => {
+      slots.forEach((slot) => slot.classList.remove("open"));
+      statusText.textContent = "All doors closed. Click any door to swing it open.";
     });
   </script>
 </body>
