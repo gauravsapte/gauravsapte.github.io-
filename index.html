@@ -6,153 +6,243 @@
   <title>Gaurav Shantaram Sapte — Portfolio</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --border: #1e293b;
-      --text: #e2e8f0;
+      --bg: #070b14;
+      --bg-glow-1: rgba(56, 189, 248, 0.16);
+      --bg-glow-2: rgba(129, 140, 248, 0.14);
+      --surface: rgba(17, 26, 46, 0.82);
+      --surface-hover: rgba(24, 37, 66, 0.96);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.45);
+      --text: #cbd5e1;
       --heading: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --tag-bg: #1e293b;
-      --tag-border: #334155;
+      --accent-2: #818cf8;
+      --tag-bg: rgba(30, 41, 59, 0.85);
+      --tag-border: rgba(148, 163, 184, 0.22);
       --tag-text: #f1f5f9;
-      --btn-bg: #1e293b;
+      --btn-bg: rgba(30, 41, 59, 0.9);
       --btn-text: #f8fafc;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }
 
     [data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --border: #e2e8f0;
+      --bg: #f4f7fb;
+      --bg-glow-1: rgba(2, 132, 199, 0.12);
+      --bg-glow-2: rgba(79, 70, 229, 0.1);
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-accent: rgba(2, 132, 199, 0.4);
       --text: #334155;
       --heading: #0f172a;
       --muted: #64748b;
       --accent: #0284c7;
-      --tag-bg: #f1f5f9;
+      --accent-2: #4f46e5;
+      --tag-bg: #eef2f7;
       --tag-border: #cbd5e1;
       --tag-text: #0f172a;
-      --btn-bg: #e2e8f0;
+      --btn-bg: #ffffff;
       --btn-text: #0f172a;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--bg-glow-2), transparent 40%),
+        var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 36px 20px 60px;
-      transition: background 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      padding: 32px 20px 64px;
+      transition: background 0.3s ease, color 0.25s ease;
     }
 
-    .container { max-width: 860px; margin: 0 auto; }
+    .container { max-width: 920px; margin: 0 auto; }
 
     .topbar {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      margin-bottom: 32px;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
     }
 
-    .brand {
-      font-size: 0.9rem;
-      font-weight: 600;
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-right: auto;
+    }
+
+    .nav a {
+      font-size: 0.88rem;
       color: var(--muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--heading);
+      background: var(--surface);
+      border-color: var(--border);
     }
 
     .theme-btn {
       background: var(--btn-bg);
       color: var(--btn-text);
       border: 1px solid var(--tag-border);
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .theme-btn:hover { opacity: 0.85; }
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-accent);
+    }
 
-    header {
-      padding-bottom: 28px;
-      margin-bottom: 36px;
-      border-bottom: 1px solid var(--border);
+    header.hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      margin-bottom: 44px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
     }
 
     h1 {
-      font-size: 2.2rem;
-      color: var(--heading);
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, var(--heading), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
     }
 
     .role {
-      font-size: 1.1rem;
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 600;
       color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
     }
 
     .intro {
       color: var(--text);
       max-width: 700px;
-      font-size: 1rem;
+      font-size: 1.02rem;
     }
 
-    section { margin-bottom: 40px; }
+    section { margin-bottom: 44px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
 
     h2 {
       font-size: 1.35rem;
       color: var(--heading);
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .section-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
     }
 
     .card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      transition: background 0.25s ease, border-color 0.25s ease;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+      border-color: var(--border-accent);
     }
 
     .card h3 {
-      color: var(--accent);
-      font-size: 1.05rem;
+      color: var(--heading);
+      font-size: 1.06rem;
       margin-bottom: 6px;
     }
 
     .meta {
       font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 8px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 10px;
     }
 
     .card p { font-size: 0.94rem; color: var(--text); }
 
-    .skill-group { margin-bottom: 20px; }
-
-    .skill-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 10px;
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
 
     .tag {
       background: var(--tag-bg);
@@ -161,10 +251,24 @@
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
     }
 
     .contact-list { list-style: none; }
-    .contact-list li { margin-bottom: 10px; font-size: 0.96rem; }
+    .contact-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.96rem;
+    }
+    .contact-list li:last-child { border-bottom: none; }
 
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -175,28 +279,34 @@
       border-top: 1px solid var(--border);
       font-size: 0.88rem;
       color: var(--muted);
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="topbar">
-      <span class="brand">BSc IT Student Portfolio</span>
+      <nav class="nav" aria-label="Section navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle light or dark mode">
         Switch to Light Mode
       </button>
     </div>
 
-    <header>
-      <h1>Gaurav Shantaram Sapte</h1>
+    <header class="hero">
       <p class="role">Aspiring Full Stack Developer</p>
+      <h1>Gaurav Shantaram Sapte</h1>
       <p class="intro">
         Final-year BSc IT student building foundational skills in software development, web technologies, and AI-assisted prototyping. Currently seeking software and IT internship opportunities to gain hands-on frontend and backend experience.
       </p>
     </header>
 
     <section id="projects">
-      <h2>Projects</h2>
+      <div class="section-head"><h2>Projects</h2></div>
       <div class="grid">
         <div class="card">
           <h3>Gas Guard</h3>
@@ -216,7 +326,7 @@
     </section>
 
     <section id="skills">
-      <h2>Skills &amp; Tools</h2>
+      <div class="section-head"><h2>Skills &amp; Tools</h2></div>
 
       <div class="skill-group">
         <p class="skill-label">Programming &amp; Web Basics</p>
@@ -250,7 +360,7 @@
     </section>
 
     <section id="certifications">
-      <h2>Certifications &amp; Experience</h2>
+      <div class="section-head"><h2>Certifications &amp; Experience</h2></div>
       <div class="grid">
         <div class="card">
           <h3>Honeywell Future Skills Edge — AI</h3>
@@ -303,12 +413,14 @@
     </section>
 
     <section id="contact">
-      <h2>Contact</h2>
-      <ul class="contact-list">
-        <li><strong>Email:</strong> <a href="mailto:saptegaurav928@gmail.com"><saptegaurav928@gmail.com></a></li>
-        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"><https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android></a></li>
-        <li><strong>GitHub:</strong> <a href="https://gauravsapte.github.io/gauravsapte/" target="_blank" rel="noopener noreferrer"><https://gauravsapte.github.io/gauravsapte/></a></li>
-      </ul>
+      <div class="section-head"><h2>Contact</h2></div>
+      <div class="contact-card">
+        <ul class="contact-list">
+          <li><strong>Email:saptegaurav928@gmail.com</strong> <a href="mailto:saptegaurav928@gmail.com"><saptegaurav928@gmail.com></a></li>
+          <li><strong>LinkedIn:https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android</strong> <a href="https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"><https://www.linkedin.com/in/gaurav-sapte-a521383b7?utm_source=share_via&utm_content=profile&utm_medium=member_android></a></li>
+          <li><strong>GitHub:https://gauravsapte.github.io/gauravsapte/</strong> <a href="https://gauravsapte.github.io/gauravsapte/" target="_blank" rel="noopener noreferrer"><https://gauravsapte.github.io/gauravsapte/></a></li>
+        </ul>
+      </div>
     </section>
 
     <footer>
