@@ -91,7 +91,6 @@
       cursor: pointer;
     }
 
-    /* Editorial Hero ("Hi, I'm..." vibe) */
     .hero {
       display: grid;
       grid-template-columns: 1.45fr 0.85fr;
@@ -101,7 +100,7 @@
 
     @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
 
-    .hero-main, .hero-side, .band, .frame, .cta-box {
+    .hero-main, .hero-side, .band, .frame, .cta-box, .door-stage {
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 24px;
@@ -150,7 +149,6 @@
     }
     .stat-label { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
 
-    /* 2026 Highlight Strip ("Let's go back in 2026" vibe) */
     .band {
       padding: 24px 28px;
       margin-bottom: 44px;
@@ -187,7 +185,66 @@
     }
     .sec-head span { color: var(--muted); font-size: 0.88rem; }
 
-    /* App-frame Project Showcase */
+    /* Interactive Project Doors Section */
+    .door-stage { padding: 24px; margin-bottom: 20px; }
+
+    .doors {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      perspective: 1100px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 740px) { .doors { grid-template-columns: 1fr; } }
+
+    .door {
+      position: relative;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 20px;
+      background: linear-gradient(160deg, var(--panel-2), var(--panel));
+      color: var(--ink);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.25s ease;
+    }
+
+    .door::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      border-top: 3px solid var(--door-color, var(--sky));
+      pointer-events: none;
+    }
+
+    .door:hover, .door.active {
+      transform: rotateY(-10deg) translateY(-4px);
+      border-color: var(--door-color, var(--sky));
+    }
+
+    .door-tag {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .door-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+    .door-hint { font-size: 0.84rem; font-weight: 600; color: var(--door-color, var(--sky)); }
+
+    .door-panel {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+    .door-panel h3 { color: var(--ink); font-size: 1.12rem; margin-bottom: 6px; }
+
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
@@ -261,7 +318,6 @@
     .cert h3 { color: var(--ink); font-size: 1.02rem; margin-bottom: 5px; }
     .meta { color: var(--sky); font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; }
 
-    /* Closing Reel CTA */
     .cta-box {
       padding: 34px 32px;
       background: linear-gradient(135deg, var(--panel-2), var(--panel));
@@ -295,6 +351,7 @@
   <div class="wrap">
     <nav class="nav" aria-label="Primary">
       <div class="nav-links">
+        <a href="#doors">Doors</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#certifications">Certificates</a>
@@ -330,6 +387,36 @@
         Zonal Round presenter at 21st Aavishkar (University of Mumbai) for <strong>FormBandhu</strong>, IDEATHON 2026 participant, and Building India Inc. / OmniActive entrepreneurship finalist.
       </p>
     </div>
+
+    <section id="doors">
+      <div class="sec-head">
+        <h2>Project Doors</h2>
+        <span>Click to Open</span>
+      </div>
+      <div class="door-stage">
+        <div class="doors" role="tablist" aria-label="Interactive project doors">
+          <button class="door active" type="button" style="--door-color:#38bdf8" data-project="gas">
+            <span class="door-tag">Door 01 · Hardware / IoT</span>
+            <div class="door-title">Gas Guard</div>
+            <div class="door-hint">Open door ↗</div>
+          </button>
+          <button class="door" type="button" style="--door-color:#a78bfa" data-project="form">
+            <span class="door-tag">Door 02 · Web Prototype</span>
+            <div class="door-title">Form Bandhu</div>
+            <div class="door-hint">Open door ↗</div>
+          </button>
+          <button class="door" type="button" style="--door-color:#a3e635" data-project="peter">
+            <span class="door-tag">Door 03 · Conversational AI</span>
+            <div class="door-title">Peter AI Chatbot</div>
+            <div class="door-hint">Open door ↗</div>
+          </button>
+        </div>
+        <div class="door-panel" aria-live="polite">
+          <h3 id="doorTitle">Gas Guard</h3>
+          <p id="doorDesc">Hardware-based safety system built with Arduino and IoT components, featuring an active buzzer in the living room for real-time alerts. <em>(Arduino code repository currently pending.)</em></p>
+        </div>
+      </div>
+    </section>
 
     <section id="projects">
       <div class="sec-head">
@@ -472,9 +559,39 @@
       html.setAttribute("data-theme", dark ? "light" : "dark");
       btn.textContent = dark ? "Switch to Dark Mode" : "Switch to Light Mode";
     });
+
     document.addEventListener("pointermove", (e) => {
       html.style.setProperty("--glow-x", `${(e.clientX / window.innerWidth) * 100}%`);
       html.style.setProperty("--glow-y", `${(e.clientY / window.innerHeight) * 100}%`);
+    });
+
+    const doorData = {
+      gas: {
+        title: "Gas Guard",
+        desc: "Hardware-based safety system built with Arduino and IoT components, featuring an active buzzer in the living room for real-time alerts. <em>(Arduino code repository currently pending.)</em>"
+      },
+      form: {
+        title: "Form Bandhu",
+        desc: "Multilingual web application prototype (English, Hindi, Marathi) with face scanning and simplified question explanations to assist users with government forms. Presented at 21st Aavishkar (Zonal Round)."
+      },
+      peter: {
+        title: "Peter AI Chatbot",
+        desc: "Interactive student event management chatbot built on Jotform with a structured knowledge base for event schedules, venues, eligibility, fees, and registration details."
+      }
+    };
+
+    const doors = document.querySelectorAll(".door");
+    const doorTitle = document.getElementById("doorTitle");
+    const doorDesc = document.getElementById("doorDesc");
+
+    doors.forEach((door) => {
+      door.addEventListener("click", () => {
+        doors.forEach((d) => d.classList.remove("active"));
+        door.classList.add("active");
+        const item = doorData[door.dataset.project];
+        doorTitle.textContent = item.title;
+        doorDesc.innerHTML = item.desc;
+      });
     });
   </script>
 </body>
